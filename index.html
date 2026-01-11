@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LandVerify | Due Diligence Auto-Pilot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-vignette"></div>
+    
+    <main class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="icon">🛰️</span>
+                <h1>LandVerify<span class="dot">.</span></h1>
+            </div>
+            <p class="tagline">The "Carfax for Land" — Automated Strategic Intelligence</p>
+        </header>
+
+        <!-- Input Section -->
+        <section id="input-section" class="glass-panel active">
+            <div class="panel-content">
+                <h2>Begin Mission Assessment</h2>
+                <p>Paste a Land.com listing URL to deploy the War Council.</p>
+                <div class="url-input-group">
+                    <input type="url" id="listing-url" placeholder="https://www.land.com/property/..." autocomplete="off">
+                    <button id="analyze-btn">Execute Audit</button>
+                </div>
+                <div class="intent-select">
+                    <label>Buyer Intent:</label>
+                    <select id="buyer-intent">
+                        <option value="recreational">Recreational (Hunting/Camping)</option>
+                        <option value="homestead">Homestead (Self-Sufficiency)</option>
+                        <option value="investor">Investor (Arbitrage/Flip)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <section id="loading-state" class="loading-container hidden">
+            <div class="scanner"></div>
+            <p>Deploying Scouts... Parsing Zoning Codes... Running GIS Forensics...</p>
+            <div class="loading-steps">
+                <div class="step" id="step-1">Legal Access Check</div>
+                <div class="step" id="step-2">Zoning Matrix Parsing</div>
+                <div class="step" id="step-3">Physical Feasibility Scan</div>
+                <div class="step" id="step-4">Sourcing Local Scouts</div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="results-layout hidden">
+            <!-- Confidence Score Circle -->
+            <div class="score-card glass-panel">
+                <h3>Confidence Score</h3>
+                <div class="gauge">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="meter" cx="50" cy="50" r="45" id="score-meter"></circle>
+                    </svg>
+                    <div class="score-value" id="score-display">0%</div>
+                </div>
+                <div class="judgment" id="judgment-tag">AWAITING DATA</div>
+            </div>
+
+            <!-- Analysis breakdown -->
+             <div class="breakdown-card glass-panel">
+                <h3>Pillar Analysis</h3>
+                <div class="metric-row">
+                    <label>Legal Access</label>
+                    <div class="progress-bg"><div class="progress-bar" id="bar-access"></div></div>
+                    <span class="val" id="val-access">0%</span>
+                </div>
+                <div class="metric-row">
+                    <label>Zoning Alignment</label>
+                    <div class="progress-bg"><div class="progress-bar" id="bar-zoning"></div></div>
+                    <span class="val" id="val-zoning">0%</span>
+                </div>
+                <div class="metric-row">
+                    <label>Infrastructure</label>
+                    <div class="progress-bg"><div class="progress-bar" id="bar-infra"></div></div>
+                    <span class="val" id="val-infra">0%</span>
+                </div>
+             </div>
+
+             <!-- Executive Summary -->
+             <div class="summary-card glass-panel">
+                <h3>Executive Summary</h3>
+                <div id="executive-summary" class="summary-text">
+                    <!-- Dynamic content -->
+                </div>
+                <div class="cost-estimate" id="cost-estimate">
+                    <!-- Dynamic cost -->
+                </div>
+                <div class="actions">
+                    <button class="btn-secondary" id="restart-btn">New Audit</button>
+                    <button class="btn-primary" id="proceed-btn">Deploy Field Scout</button>
+                </div>
+             </div>
+        </section>
+
+        <!-- Scout Section -->
+        <section id="scout-section" class="glass-panel hidden">
+            <div class="scout-header">
+                <h2>Field Verification: Active</h2>
+                <div class="status-live">LIVE FEED PULSE</div>
+            </div>
+            <div class="scout-grid">
+                <div class="video-mock">
+                    <div class="drone-hud">
+                        <span class="alt">ALT: 120ft</span>
+                        <span class="gps">GPS: VERIFIED</span>
+                    </div>
+                    <div class="placeholder-img">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="Drone View">
+                    </div>
+                    <p class="caption">Live Drone Reconnaissance - Parcel Boundary AO-14</p>
+                </div>
+                <div class="scout-info">
+                    <div class="scout-profile">
+                        <img src="https://i.pravatar.cc/100?u=scout1" alt="Scout">
+                        <div>
+                            <strong>Local Scout: Marcus T.</strong>
+                            <span>5.0 ⭐ (124 Verifications)</span>
+                        </div>
+                    </div>
+                    <ul class="verification-checklist">
+                        <li class="checked">Physical Access Confirmed</li>
+                        <li class="checked">Fence Line Discrepancies: NONE</li>
+                        <li class="checked">Neighbor Interview: COMPLETED</li>
+                        <li class="loading">Uploading 4K Boundary Tour...</li>
+                    </ul>
+                    <button class="btn-primary full-width" id="buy-btn">Initiate Secure Purchase</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
